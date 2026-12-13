@@ -1,0 +1,49 @@
+.header {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-badges);
+}
+
+.container {
+  max-width: 1440px;
+  height: 68px;
+  margin: 0 auto;
+  padding: 0 120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 24px;
+  color: var(--color-main);
+}
+
+.logoAccent {
+  color: var(--color-button);
+}
+
+.navigation {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.link {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-main);
+  transition: color 250ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--color-button-hover);
+}
+
+.active {
+  color: var(--color-button);
+  text-decoration: underline;
+}
