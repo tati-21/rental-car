@@ -1,0 +1,105 @@
+.wrapper {
+  padding: 32px;
+  border-radius: 16px;
+  background-color: var(--color-white);
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.text {
+  margin-bottom: 24px;
+  color: var(--color-gray);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  position: relative;
+}
+
+.label {
+  position: absolute;
+  top: -10px;
+  left: 13px;
+  padding: 0 8px;
+  border-radius: 8px 8px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 13px 19px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--color-main);
+  background-color: var(--color-inputs);
+}
+
+.input::placeholder {
+  color: var(--color-gray);
+}
+
+.textarea {
+  height: 88px;
+  resize: none;
+}
+
+.invalid {
+  padding-right: 48px;
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.errorIcon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 20px;
+  height: 20px;
+  color: var(--color-error);
+}
+
+.textareaIcon {
+  top: 34px;
+}
+
+.error {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-error);
+}
+
+.button {
+  height: 44px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--color-white);
+  background-color: var(--color-button);
+  transition: background-color 250ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--color-button-hover);
+}
+
+.button:disabled {
+  background-color: var(--color-gray);
+  cursor: not-allowed;
+}

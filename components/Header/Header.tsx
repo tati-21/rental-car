@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
@@ -10,8 +11,13 @@ const Header = () => {
   return (
     <header className={css.header}>
       <div className={css.container}>
-        <Link className={css.logo} href="/" aria-label="RentalCar home">
-          Rental<span className={css.logoAccent}>Car</span>
+        <Link href="/" aria-label="RentalCar home">
+          <Image
+            src="/images/logo.svg"
+            alt="RentalCar"
+            width={102}
+            height={16}
+          />
         </Link>
         <nav aria-label="Main navigation">
           <ul className={css.navigation}>
@@ -27,7 +33,7 @@ const Header = () => {
               <Link
                 className={clsx(
                   css.link,
-                  pathname.startsWith('/catalog') && css.active,
+                  pathname === '/catalog' && css.active
                 )}
                 href="/catalog"
               >

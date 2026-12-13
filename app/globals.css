@@ -9,6 +9,8 @@
   --color-button: #00aad4;
   --color-button-hover: #0095ba;
   --color-error: #e44848;
+  --color-error-bg: #ffdfdf;
+  --color-backdrop: rgba(255, 255, 255, 0.7);
 }
 
 html,
@@ -28,6 +30,23 @@ body {
   line-height: 20px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 *,

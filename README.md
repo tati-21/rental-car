@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RentalCar
 
-## Getting Started
+Вебзастосунок для компанії з оренди автомобілів. Користувач знаходить авто в
+каталозі, переглядає умови оренди й надсилає заявку.
 
-First, run the development server:
+Це фронтенд-частина. Дані приходять з готового бекенду
+[Car Rental API](https://car-rental-api.goit.study/api-docs/).
+
+## Основні функції
+
+- Каталог з фільтрами за брендом, ціною за годину та пробігом. Фільтрує бекенд,
+  тому результат враховує всі авто, а не лише завантажені на сторінку.
+- Кнопка Load more довантажує по 12 авто з тими самими фільтрами.
+- Сторінка авто з фото, описом, умовами оренди та характеристиками.
+  Відкривається в новій вкладці, тож вибрані фільтри не губляться.
+- Форма оренди з перевіркою полів і повідомленням про результат.
+- Індикатор завантаження, екрани помилки та «нічого не знайдено».
+
+## Технології
+
+- [Next.js 16](https://nextjs.org/) (App Router), React 19, TypeScript
+- [TanStack Query](https://tanstack.com/query) і
+  [Axios](https://axios-http.com/) для запитів, кешу та пагінації
+- [Formik](https://formik.org/) і [Yup](https://github.com/jquense/yup) для
+  форми та валідації
+- CSS Modules, [clsx](https://github.com/lukeed/clsx)
+- [React Icons](https://react-icons.github.io/react-icons/),
+  [React Hot Toast](https://react-hot-toast.com/)
+
+## Встановлення
+
+Потрібен [Node.js](https://nodejs.org/) версії 20.9 або новішої. Змінні
+середовища не потрібні.
 
 ```bash
+git clone https://github.com/tati-21/rental-car.git
+cd rental-car
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Застосунок відкриється за адресою
+[http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Команда         | Що робить                    |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Запускає сервер розробки     |
+| `npm run build` | Збирає проєкт для продакшену |
+| `npm start`     | Запускає зібраний проєкт     |
+| `npm run lint`  | Перевіряє код через ESLint   |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Використання
 
-## Learn More
+1. На домашній сторінці натисніть View Catalog.
+2. Виберіть бренд, ціну чи пробіг і натисніть Search. Clear filters скидає
+   вибір.
+3. Натисніть Read more на картці, щоб відкрити сторінку авто.
+4. Заповніть форму Book your car now і натисніть Send.
 
-To learn more about Next.js, take a look at the following resources:
+## Сторінки
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Адреса             | Що на сторінці             |
+| ------------------ | -------------------------- |
+| `/`                | Домашня сторінка           |
+| `/catalog`         | Каталог з фільтрами        |
+| `/catalog/[carId]` | Деталі авто і форма оренди |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Структура проєкту
 
-## Deploy on Vercel
+```text
+app/         сторінки, екрани завантаження та помилок, глобальні стилі
+components/  компоненти, кожен у своїй теці разом зі стилями
+lib/         запити до бекенду і константи
+types/       типи TypeScript
+public/      зображення
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Перші 12 авто каталогу завантажує сервер, тому вони видні одразу. Фільтри та
+наступні сторінки запитує вже браузер через TanStack Query.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Автор
+
+Tetiana Roienko, GitHub: [tati-21](https://github.com/tati-21)

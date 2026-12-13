@@ -1,0 +1,35 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 120px 20px;
+  text-align: center;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.text {
+  color: var(--color-gray);
+}
+
+.button {
+  min-width: 156px;
+  height: 44px;
+  padding: 12px 24px;
+  border: 1px solid var(--color-button);
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--color-main);
+  background-color: transparent;
+  transition: border-color 250ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  border-color: var(--color-button-hover);
+}

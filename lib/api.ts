@@ -15,7 +15,7 @@ const api = axios.create({
 
 export const fetchCars = async (
   filters: CarFilters,
-  page: number,
+  page: number
 ): Promise<CarsResponse> => {
   const { data } = await api.get<CarsResponse>('/cars', {
     params: {
@@ -30,6 +30,9 @@ export const fetchCars = async (
   return data;
 };
 
+export const getNextCarsPage = (lastPage: CarsResponse) =>
+  lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined;
+
 export const fetchFilters = async (): Promise<FiltersResponse> => {
   const { data } = await api.get<FiltersResponse>('/cars/filters');
   return data;
@@ -42,11 +45,11 @@ export const fetchCarById = async (id: string): Promise<Car> => {
 
 export const createBooking = async (
   carId: string,
-  booking: BookingRequest,
+  booking: BookingRequest
 ): Promise<BookingResponse> => {
   const { data } = await api.post<BookingResponse>(
     `/cars/${carId}/booking-requests`,
-    booking,
+    booking
   );
   return data;
 };
