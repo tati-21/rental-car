@@ -13,11 +13,13 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://rental-car-sand-nine.vercel.app'),
   title: { default: 'RentalCar', template: '%s | RentalCar' },
   description: 'Reliable and budget-friendly rentals for any journey',
   openGraph: {
     title: 'RentalCar',
     description: 'Reliable and budget-friendly rentals for any journey',
+    url: '/',
     siteName: 'RentalCar',
     images: [
       {

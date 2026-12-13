@@ -44,6 +44,7 @@ export const generateMetadata = async ({
     openGraph: {
       title: `${title} | RentalCar`,
       description,
+      url: `/catalog/${carId}`,
       siteName: 'RentalCar',
       images: [{ url: img, alt: title }],
       type: 'website',

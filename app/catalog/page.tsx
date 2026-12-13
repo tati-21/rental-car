@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Catalog | RentalCar',
     description: 'Choose a car to rent: filter by brand, price and mileage',
+    url: '/catalog',
     siteName: 'RentalCar',
     images: [
       {
